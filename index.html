@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cek Area XL Akrab</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b1a;--card:rgba(255,255,255,.05);--bd:rgba(255,255,255,.1);--tx:#e8ecff;--mu:#8f9ac4;--a:#3b82f6;--b:#8b5cf6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;width:520px;height:520px;border-radius:50%;filter:blur(120px);opacity:.35;z-index:-1}
+body:before{background:var(--a);top:-160px;left:-120px}
+body:after{background:var(--b);bottom:-180px;right:-140px}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-weight:800;font-size:18px;letter-spacing:.3px}
+.logo span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;font-weight:600;font-size:14px;text-decoration:none;color:#fff;border:1px solid var(--bd);background:var(--card);transition:.25s}
+.btn:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.3)}
+.btn.wa{background:linear-gradient(135deg,#22c55e,#16a34a);border:0}
+.btn.tg{background:linear-gradient(135deg,#38a8e8,#2563eb);border:0}
+.hero{text-align:center;padding:50px 0 30px}
+.badge{display:inline-block;padding:6px 14px;border-radius:99px;border:1px solid var(--bd);background:var(--card);font-size:12px;color:var(--mu);margin-bottom:20px}
+.hero h1{font-size:clamp(28px,6vw,52px);font-weight:800;line-height:1.2;min-height:2.5em}
+.grad{background:linear-gradient(90deg,#60a5fa,#a78bfa,#60a5fa);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.cur{display:inline-block;width:3px;height:.9em;background:var(--a);margin-left:4px;vertical-align:-.1em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p{color:var(--mu);margin-top:12px;font-size:15px}
+h2{font-size:22px;font-weight:700;margin-bottom:6px}
+.sub{color:var(--mu);font-size:14px;margin-bottom:18px}
+section{margin:36px 0}
+.glass{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:22px;backdrop-filter:blur(14px)}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.pkc{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:20px;transition:.25s;position:relative}
+.pkc:hover{transform:translateY(-4px);border-color:var(--a)}
+.pkc h3{font-size:16px;margin-bottom:4px}
+.pkc .q{font-size:26px;font-weight:800;background:linear-gradient(90deg,#60a5fa,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pkc small{color:var(--mu);display:block;margin:6px 0 14px;font-size:13px}
+.pkc .btn{width:100%;justify-content:center;font-size:13px}
+.sb{position:relative}
+.sb svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);opacity:.6}
+#q{width:100%;padding:16px 16px 16px 48px;border-radius:14px;border:1px solid var(--bd);background:rgba(0,0,0,.3);color:var(--tx);font:inherit;font-size:15px;outline:0;transition:.25s}
+#q:focus{border-color:var(--a);box-shadow:0 0 0 4px rgba(59,130,246,.2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{padding:7px 14px;border-radius:99px;border:1px solid var(--bd);background:transparent;color:var(--mu);font:inherit;font-size:13px;cursor:pointer;transition:.2s}
+.chip.on{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;border-color:transparent}
+.cnt{color:var(--mu);font-size:13px;margin-bottom:12px}
+.row{border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:12px;background:rgba(255,255,255,.03);animation:up .35s both}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.rh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.rh b{font-size:16px}
+.ar{padding:5px 12px;border-radius:99px;font-size:12px;font-weight:700;color:#fff;white-space:nowrap}
+.a1{background:#10b981}.a2{background:#3b82f6}.a3{background:#8b5cf6}.a4{background:#f59e0b}
+.k{display:flex;flex-wrap:wrap;gap:6px}
+.k span{font-size:12.5px;padding:4px 10px;border-radius:8px;background:rgba(255,255,255,.06);color:var(--mu)}
+.k span.m{background:rgba(59,130,246,.25);color:#fff;box-shadow:0 0 0 1px var(--a)}
+.empty{text-align:center;color:var(--mu);padding:30px}
+.ct{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+footer{text-align:center;color:var(--mu);font-size:13px;padding:30px 0 90px}
+.fab{position:fixed;right:18px;bottom:18px;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#22c55e,#16a34a);display:grid;place-items:center;box-shadow:0 8px 24px rgba(34,197,94,.45);z-index:9;animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+ <div class="logo">ZYNQORA<span>STORE</span></div>
+ <a class="btn wa" href="https://wa.me/6287824665922" target="_blank" rel="noopener">WhatsApp</a>
+</nav>
+
+<header class="hero">
+ <div class="badge">✨ Cek Area XL Akrab</div>
+ <h1><span class="grad" id="typed"></span><span class="cur"></span></h1>
+ <p>Ketik provinsi atau kab/kota untuk melihat area paket XL Akrab kamu.</p>
+</header>
+
+<section>
+ <h2>List Paket Akrab</h2>
+ <p class="sub">Pilih paket sesuai kebutuhan, lalu order lewat bot Telegram.</p>
+ <div class="pk" id="pk"></div>
+</section>
+
+<section>
+ <div class="glass">
+  <h2>Cek Area Paket XL Akrab</h2>
+  <p class="sub">Tuliskan Nama Provinsi atau Kab/Kota</p>
+  <div class="sb">
+   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+   <input id="q" type="text" placeholder="Contoh: Pekanbaru, Riau, Bandung..." autocomplete="off">
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="cnt" id="cnt"></div>
+  <div id="res"></div>
+ </div>
+</section>
+
+<section>
+ <div class="glass" style="text-align:center">
+  <h2>Hubungi Kami</h2>
+  <p class="sub">Butuh bantuan atau mau order? Kami siap membantu.</p>
+  <div class="ct">
+   <a class="btn wa" href="https://wa.me/6287824665922" target="_blank" rel="noopener">💬 WhatsApp Admin</a>
+   <a class="btn tg" href="https://t.me/zynorderakrab_bot" target="_blank" rel="noopener">🤖 Telegram Bot Order</a>
+  </div>
+ </div>
+</section>
+<footer>© AKRAB STORE — By ZynQora</footer>
+</div>
+<a class="fab" href="https://wa.me/6287824665922" target="_blank" rel="noopener" aria-label="WhatsApp">
+ <span style="font-size:26px">💬</span>
+</a>
+
+<script>
+// ===== EDIT DI SINI: daftar paket (ganti sesuai produk asli) =====
+const PAKET=[
+ {n:"Paket Akrab Mini",q:"Rp58.000",d:"Kuota 31GB Sampai Dengan 49GB"},
+ {n:"Paket Akrab BIG V2",q:"Rp68.000",d:"Kuota 47GB Sampai Dengan 50GB"},
+ {n:"Paket Akrab Mega BIG",q:"Rp93.000",d:"Kuota 88GB Sampai Dengan 107GB"},
+ {n:"Paket Akrab Jumbo",q:"Rp87.900",d:"Kuota 65GB Sampai Dengan 123GB"}
+];
+document.getElementById('pk').innerHTML=PAKET.map(p=>`<div class="pkc"><h3>${p.n}</h3><div class="q">${p.q}</div><small>${p.d}</small><a class="btn tg" href="https://t.me/zynorderakrab_bot" target="_blank" rel="noopener">Order via Telegram</a></div>`).join('');
+
+// ===== Animasi teks =====
+const txt="Silahkan Cek Area Akrab Kalian Disini",el=document.getElementById('typed');
+let i=0,del=false;
+(function t(){
+ el.textContent=txt.slice(0,i);
+ if(!del&&i<txt.length){i++;setTimeout(t,80)}
+ else if(!del){del=true;setTimeout(t,2200)}
+ else if(i>0){i--;setTimeout(t,35)}
+ else{del=false;setTimeout(t,500)}
+})();
+
+// ===== Data area: Provinsi|Area|Kab/Kota =====
+const RAW=`Banten|2|Kota Tangerang Selatan,Kota Tangerang,Kab. Tangerang,Kab. Pandeglang,Kab. Lebak,Kab. Serang,Kota Serang,Kota Cilegon
+DI Yogyakarta|1|Kab. Kulon Progo,Kota Yogyakarta,Kab. Sleman,Kab. Bantul,Kab. Gunungkidul
+DKI Jakarta|2|Kota Jakarta Pusat,Kota Jakarta Selatan,Kota Jakarta Barat,Kota Jakarta Timur,Kota Jakarta Utara
+DKI Jakarta|3|Kab. Kepulauan Seribu
+Jawa Barat|1|Kab. Bandung,Kab. Kuningan,Kab. Purwakarta,Kota Bandung
+Jawa Barat|2|Kab. Bandung Barat,Kota Cimahi,Kab. Cirebon,Kota Cirebon,Kab. Indramayu,Kab. Subang,Kab. Cianjur,Kab. Pangandaran,Kab. Karawang,Kota Sukabumi,Kab. Sukabumi
+Jawa Barat|3|Kab. Bogor,Kota Bogor,Kota Depok,Kota Bekasi,Kota Banjar,Kab. Ciamis,Kota Tasikmalaya,Kab. Majalengka,Kab. Sumedang,Kab. Bekasi,Kab. Tasikmalaya,Kab. Garut
+Jawa Tengah|2|Kab. Tegal,Kota Surakarta,Kota Tegal,Kab. Brebes,Kab. Kebumen,Kab. Pemalang,Kota Semarang
+Jawa Tengah|3|Kab. Boyolali,Kota Salatiga,Kab. Semarang,Kab. Cilacap,Kab. Grobogan,Kab. Kendal,Kab. Rembang
+Jawa Tengah|4|Kota Pekalongan,Kab. Pekalongan,Kab. Batang,Kab. Purbalingga,Kab. Kudus,Kab. Sukoharjo,Kab. Klaten,Kota Magelang,Kab. Banyumas,Kab. Magelang,Kab. Temanggung,Kab. Sragen,Kab. Banjarnegara,Kab. Karanganyar,Kab. Wonosobo,Kab. Jepara,Kab. Demak,Kab. Purworejo,Kab. Blora,Kab. Wonogiri,Kab. Pati
+Jawa Timur|2|Kota Probolinggo,Kab. Bangkalan,Kab. Sidoarjo,Kab. Banyuwangi,Kota Surabaya,Kab. Sampang,Kab. Pamekasan,Kab. Sumenep,Kab. Pacitan
+Jawa Timur|3|Kab. Lumajang,Kab. Probolinggo
+Jawa Timur|4|Kab. Jombang,Kota Blitar,Kab. Blitar,Kota Kediri,Kab. Lamongan,Kab. Kediri,Kab. Ngawi,Kab. Mojokerto,Kota Mojokerto,Kab. Magetan,Kab. Gresik,Kab. Tulungagung,Kab. Nganjuk,Kab. Pasuruan,Kota Pasuruan,Kab. Bojonegoro,Kab. Madiun,Kab. Bondowoso,Kab. Tuban,Kota Madiun,Kab. Situbondo,Kab. Jember,Kota Malang,Kab. Malang,Kab. Ponorogo,Kota Batu,Kab. Trenggalek
+Bengkulu|3|Kab. Seluma
+Bengkulu|4|Kab. Bengkulu Selatan,Kab. Kaur,Kab. Lebong,Kab. Rejang Lebong,Kab. Bengkulu Tengah,Kota Bengkulu,Kab. Bengkulu Utara,Kab. Kepahiang,Kab. Muko Muko
+Jambi|3|Kab. Batanghari,Kota Jambi,Kab. Tanjung Jabung Barat,Kab. Muaro Jambi,Kab. Sarolangun
+Jambi|4|Kab. Tanjung Jabung Timur,Kab. Kerinci,Kab. Bungo,Kab. Tebo,Kab. Merangin,Kota Sungai Penuh
+Kepulauan Bangka Belitung|2|Kab. Bangka Selatan,Kota Pangkal Pinang,Kab. Belitung,Kab. Belitung Timur
+Kepulauan Bangka Belitung|3|Kab. Bangka,Kab. Bangka Tengah,Kab. Bangka Barat
+Kepulauan Riau|2|Kota Batam
+Kepulauan Riau|3|Kab. Karimun,Kab. Bintan,Kota Tanjung Pinang
+Kepulauan Riau|4|Kab. Lingga,Kab. Kepulauan Anambas,Kab. Natuna
+Lampung|3|Kab. Lampung Tengah,Kab. Pringsewu,Kota Metro,Kab. Pesawaran,Kab. Lampung Selatan,Kota Bandar Lampung
+Lampung|4|Kab. Lampung Barat,Kab. Lampung Timur,Kab. Tulang Bawang Barat,Kab. Way Kanan,Kab. Tulang Bawang,Kab. Tanggamus,Kab. Pesisir Barat,Kab. Lampung Utara,Kab. Mesuji
+Nanggroe Aceh Darussalam|2|Kab. Aceh Barat Daya,Kab. Aceh Besar,Kota Sabang,Kab. Gayo Lues
+Nanggroe Aceh Darussalam|3|Kab. Aceh Jaya,Kab. Aceh Selatan,Kab. Aceh Tenggara,Kab. Nagan Raya,Kota Banda Aceh
+Nanggroe Aceh Darussalam|4|Kab. Aceh Barat,Kab. Aceh Singkil,Kab. Aceh Tamiang,Kab. Aceh Tengah,Kota Subulussalam,Kab. Bener Meriah,Kab. Aceh Utara,Kota Lhokseumawe,Kab. Pidie,Kab. Aceh Timur,Kab. Simeulue,Kota Langsa,Kab. Bireuen,Kab. Pidie Jaya
+Riau|2|Kota Pekanbaru
+Riau|3|Kab. Kuantan Singingi,Kab. Pelalawan,Kab. Kampar,Kab. Siak,Kota Dumai,Kab. Rokan Hilir,Kab. Indragiri Hulu,Kab. Kepulauan Meranti,Kab. Bengkalis
+Riau|4|Kab. Rokan Hulu,Kab. Indragiri Hilir
+Sumatera Barat|2|Kab. Kepulauan Mentawai
+Sumatera Barat|3|Kota Payakumbuh,Kota Padang Panjang,Kab. Sijunjung,Kab. Padang Pariaman,Kota Padang,Kab. Solok Selatan
+Sumatera Barat|4|Kab. Pasaman Barat,Kab. Pasaman,Kab. Lima Puluh Kota,Kab. Tanah Datar,Kab. Dharmasraya,Kota Solok,Kab. Agam,Kab. Solok,Kota Bukittinggi,Kota Pariaman,Kota Sawahlunto,Kab. Pesisir Selatan
+Sumatera Selatan|3|Kab. Ogan Komering Ilir,Kab. Penukal Abab Lematang Ilir,Kab. Banyuasin,Kota Palembang,Kab. Ogan Ilir
+Sumatera Selatan|4|Kab. Ogan Komering Ulu Timur,Kab. Ogan Komering Ulu Selatan,Kab. Ogan Komering Ulu,Kab. Musi Rawas,Kab. Musi Rawas Utara,Kab. Empat Lawang,Kota Pagar Alam,Kota Lubuk Linggau,Kab. Musi Banyuasin,Kab. Muara Enim,Kab. Lahat,Kota Prabumulih
+Sumatera Utara|2|Kab. Karo,Kota Medan,Kab. Dairi
+Sumatera Utara|3|Kota Binjai,Kota Tebing Tinggi,Kab. Serdang Bedagai,Kab. Langkat,Kab. Deli Serdang,Kab. Batu Bara,Kota Tanjung Balai,Kab. Asahan,Kota Gunungsitoli,Kab. Nias Barat,Kab. Nias Selatan,Kab. Nias Utara
+Sumatera Utara|4|Kab. Pakpak Bharat,Kab. Mandailing Natal,Kab. Padang Lawas,Kab. Labuhanbatu Utara,Kota Padangsidimpuan,Kab. Tapanuli Selatan,Kab. Labuhanbatu Selatan,Kab. Labuhanbatu,Kab. Tapanuli Utara,Kab. Padang Lawas Utara,Kab. Humbang Hasundutan,Kab. Simalungun,Kab. Toba Samosir,Kota Pematangsiantar,Kab. Tapanuli Tengah,Kab. Samosir,Kota Sibolga,Kab. Nias
+Kalimantan Barat|4|Kab. Sekadau,Kab. Kapuas Hulu,Kab. Sintang,Kab. Bengkayang,Kab. Melawi,Kab. Sambas,Kab. Sanggau,Kab. Kubu Raya,Kota Pontianak,Kab. Kayong Utara,Kab. Landak,Kab. Mempawah,Kota Singkawang,Kab. Ketapang
+Kalimantan Selatan|2|Kab. Hulu Sungai Tengah,Kab. Tapin,Kab. Hulu Sungai Utara,Kab. Tabalong,Kota Banjarmasin,Kab. Banjar,Kab. Tanah Bumbu,Kota Banjarbaru,Kab. Hulu Sungai Selatan
+Kalimantan Selatan|3|Kab. Balangan,Kab. Barito Kuala,Kab. Tanah Laut,Kab. Kotabaru
+Kalimantan Tengah|3|Kab. Kapuas,Kab. Pulang Pisau,Kota Palangkaraya
+Kalimantan Tengah|4|Kab. Seruyan,Kab. Kotawaringin Barat,Kab. Katingan,Kab. Kotawaringin Timur,Kab. Sukamara,Kab. Lamandau,Kab. Murung Raya,Kab. Barito Timur,Kab. Barito Utara,Kab. Barito Selatan,Kab. Gunung Mas
+Kalimantan Timur|4|Kab. Penajam Paser Utara,Kota Balikpapan,Kab. Paser,Kab. Kutai Kartanegara,Kota Samarinda,Kota Bontang,Kab. Berau,Kab. Kutai Timur,Kab. Kutai Barat,Kab. Mahakam Ulu
+Kalimantan Utara|4|Kab. Tana Tidung,Kab. Malinau,Kab. Bulungan,Kota Tarakan,Kab. Nunukan
+Gorontalo|4|Kab. Pahuwato,Kab. Boalemo,Kab. Gorontalo,Kota Gorontalo,Kab. Gorontalo Utara,Kab. Bone Bolango
+Sulawesi Barat|2|Kab. Mamuju Tengah
+Sulawesi Barat|3|Kab. Majene,Kab. Polewali Mandar,Kab. Mamuju Utara
+Sulawesi Barat|4|Kab. Mamuju,Kab. Mamasa
+Sulawesi Selatan|2|Kab. Barru,Kota Pare Pare,Kab. Pinrang
+Sulawesi Selatan|3|Kab. Sinjai,Kab. Enrekang,Kab. Sidenreng Rappang,Kab. Luwu Timur,Kab. Soppeng,Kab. Tana Toraja
+Sulawesi Selatan|4|Kab. Kepulauan Selayar,Kab. Takalar,Kab. Jeneponto,Kab. Bulukumba,Kab. Pangkajene Kepulauan,Kota Makassar,Kab. Gowa,Kab. Maros,Kab. Bone,Kab. Wajo,Kab. Luwu,Kab. Luwu Utara,Kota Palopo,Kab. Toraja Utara
+Sulawesi Tengah|3|Kab. Banggai Kepulauan,Kab. Banggai Laut,Kota Palu,Kab. Toli Toli,Kab. Tojo Una Una,Kab. Morowali,Kab. Morowali Utara
+Sulawesi Tengah|4|Kab. Banggai,Kab. Parigi Moutong,Kab. Donggala,Kab. Sigi,Kab. Poso,Kab. Buol
+Sulawesi Tenggara|2|Kab. Konawe Kepulauan,Kab. Konawe Utara,Kab. Buton Utara,Kab. Wakatobi
+Sulawesi Tenggara|3|Kota Bau Bau,Kab. Muna,Kab. Buton Selatan,Kab. Buton Tengah,Kab. Muna Barat
+Sulawesi Tenggara|4|Kab. Kolaka,Kab. Kolaka Utara,Kab. Konawe,Kab. Konawe Selatan,Kota Kendari,Kab. Kolaka Timur,Kab. Buton,Kab. Bombana
+Sulawesi Utara|4|Kab. Bolaang Mongondow,Kab. Bolaang Mongondow Selatan,Kota Kotamobagu,Kab. Minahasa Selatan,Kab. Bolaang Mongondow Timur,Kab. Minahasa Tenggara,Kab. Bolaang Mongondow Utara,Kota Tomohon,Kab. Minahasa,Kota Manado,Kab. Minahasa Utara,Kota Bitung,Kab. Kepulauan Sangihe,Kab. Kepulauan Talaud,Kab. Siau Tagulandang Biaro
+Bali|1|Kab. Jembrana,Kab. Buleleng
+Bali|2|Kab. Badung,Kab. Karangasem,Kab. Tabanan,Kab. Bangli,Kab. Gianyar,Kab. Klungkung,Kota Denpasar
+Nusa Tenggara Barat|2|Kab. Lombok Barat,Kab. Lombok Timur,Kota Mataram,Kab. Lombok Tengah,Kab. Lombok Utara,Kab. Sumbawa Barat,Kab. Sumbawa,Kota Bima,Kab. Dompu
+Nusa Tenggara Barat|4|Kab. Bima
+Nusa Tenggara Timur|4|Kab. Alor,Kota Kupang,Kab. Kupang,Kab. Malaka,Kab. Manggarai Barat,Kab. Timor Tengah Selatan,Kab. Belu,Kab. Sikka,Kab. Timor Tengah Utara,Kab. Lembata,Kab. Manggarai Timur,Kab. Ende,Kab. Sumba Barat Daya,Kab. Rote Ndao,Kab. Nagekeo,Kab. Flores Timur,Kab. Ngada,Kab. Sumba Tengah,Kab. Manggarai,Kab. Sumba Barat,Kab. Sumba Timur,Kab. Sabu Raijua
+Maluku|1|Kab. Maluku Tenggara Barat,Kab. Kepulauan Aru,Kota Tual,Kab. Seram Bagian Barat,Kab. Maluku Tengah,Kab. Seram Bagian Timur,Kota Ambon,Kab. Maluku Tenggara,Kab. Maluku Barat Daya,Kab. Buru Selatan,Kab. Buru
+Maluku Utara|2|Kab. Halmahera Barat,Kab. Halmahera Utara,Kab. Kepulauan Sula,Kab. Halmahera Timur,Kab. Pulau Taliabu,Kab. Halmahera Selatan,Kota Tidore Kepulauan,Kota Ternate,Kab. Halmahera Tengah,Kab. Pulau Morotai
+Papua|1|Kab. Asmat,Kab. Jayapura,Kab. Mimika,Kab. Keerom,Kab. Biak Numfor,Kota Jayapura,Kab. Kepulauan Yapen,Kab. Boven Digoel,Kab. Merauke,Kab. Deiyai,Kab. Dogiyai,Kab. Intan Jaya,Kab. Jayawijaya,Kab. Lanny Jaya,Kab. Mamberamo Raya,Kab. Mamberamo Tengah,Kab. Mappi,Kab. Nabire,Kab. Nduga,Kab. Paniai,Kab. Pegunungan Bintang,Kab. Puncak,Kab. Puncak Jaya,Kab. Sarmi,Kab. Supiori,Kab. Tolikara,Kab. Waropen,Kab. Yahukimo,Kab. Yalimo
+Papua Barat|1|Kab. Teluk Bintuni,Kab. Sorong Selatan,Kab. Sorong,Kab. Teluk Wondama,Kota Sorong,Kab. Manokwari,Kab. Fak Fak,Kab. Kaimana,Kab. Manokwari Selatan,Kab. Maybrat,Kab. Pegunungan Arfak,Kab. Raja Ampat,Kab. Tambrauw`;
+
+const DATA=RAW.split('\n').map(l=>{const[p,a,k]=l.split('|');return{p,a:+a,k:k.split(',')}});
+const q=document.getElementById('q'),res=document.getElementById('res'),cnt=document.getElementById('cnt'),chips=document.getElementById('chips');
+let area=0;
+chips.innerHTML=[0,1,2,3,4].map(a=>`<button class="chip${a?'':' on'}" data-a="${a}">${a?'Area '+a:'Semua'}</button>`).join('');
+chips.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;area=+b.dataset.a;[...chips.children].forEach(c=>c.classList.toggle('on',c===b));render()};
+q.oninput=render;
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function render(){
+ const s=q.value.trim().toLowerCase();
+ let out=[],n=0;
+ DATA.forEach(r=>{
+  if(area&&r.a!==area)return;
+  const provHit=s&&r.p.toLowerCase().includes(s);
+  const hits=s?r.k.filter(x=>x.toLowerCase().includes(s)):[];
+  if(s&&!provHit&&!hits.length)return;
+  n++;
+  out.push(`<div class="row" style="animation-delay:${Math.min(n,12)*30}ms"><div class="rh"><b>${esc(r.p)}</b><span class="ar a${r.a}">Area ${r.a}</span></div><div class="k">${r.k.map(x=>`<span class="${hits.includes(x)?'m':''}">${esc(x)}</span>`).join('')}</div></div>`);
+ });
+ res.innerHTML=out.join('')||`<div class="empty">Wilayah tidak ditemukan. Coba kata kunci lain.</div>`;
+ cnt.textContent=out.length?`${out.length} hasil ditemukan`:'';
+}
+render();
+</script>
+</body>
+</html>
